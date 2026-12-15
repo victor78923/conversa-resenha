@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="Converse em tempo real em salas privadas por convite.">
+    <title>Conversa Resenha</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Conversa Resenha, início">
+          <span class="brand-mark" aria-hidden="true">CR</span>
+          <span>conversa<span class="brand-accent">resenha</span></span>
+        </a>
+        <div class="connection" id="connection" data-state="connecting" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connectionText">Iniciando...</span>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">UM CANTINHO PRA CONVERSAR</p>
+        <h1 id="pageTitle">Sua conversa,<br><span>do seu jeito.</span></h1>
+        <p class="intro-copy">Crie uma sala ou entre com um convite. Sem cadastro: escolha um nome e comece a resenha.</p>
+      </section>
+
+      <div class="notice notice-error" id="configNotice" role="alert" hidden>
+        <strong>Falta configurar o Firebase.</strong>
+        <span>Preencha os campos identificados em <code>firebase-config.js</code> com a configuração Web do seu projeto. Veja o README para os passos.</span>
+      </div>
+
+      <section class="identity card" aria-labelledby="identityTitle">
+        <label for="displayName" id="identityTitle">Como quer aparecer na conversa?</label>
+        <input id="displayName" name="displayName" type="text" maxlength="32" autocomplete="nickname" placeholder="Seu nome" required>
+        <p class="field-hint">Até 32 caracteres. Seu nome fica salvo somente neste navegador.</p>
+      </section>
+
+      <section class="room-actions" id="roomActions" aria-label="Criar ou entrar em uma sala">
+        <article class="card action-card">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h2>Comece uma conversa</h2>
+          <p>Crie uma sala e compartilhe o convite com quem quiser.</p>
+          <button class="button button-primary" id="createRoom" type="button" disabled>Criar sala</button>
+        </article>
+        <article class="card action-card">
+          <div class="card-icon card-icon-blue" aria-hidden="true">↗</div>
+          <h2>Já tem um convite?</h2>
+          <p>Digite o ID da sala para entrar na conversa.</p>
+          <form id="joinForm">
+            <label class="sr-only" for="roomIdInput">ID da sala</label>
+            <input id="roomIdInput" name="roomId" type="text" maxlength="128" autocomplete="off" placeholder="Cole o ID da sala" required>
+            <button class="button button-secondary" id="joinRoom" type="submit" disabled>Entrar na sala</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="room card" id="roomPanel" aria-labelledby="roomTitle" hidden>
+        <div class="room-heading">
+          <div>
+            <p class="eyebrow">VOCÊ ESTÁ NA SALA</p>
+            <h2 id="roomTitle">Conversa</h2>
+          </div>
+          <button class="button button-quiet" id="leaveRoom" type="button">Sair da sala</button>
+        </div>
+        <div class="invite-box">
+          <div class="room-id">
+            <span class="field-hint">ID da sala</span>
+            <div class="id-row">
+              <code id="roomIdLabel"></code>
+              <button class="button button-small" id="copyId" type="button">Copiar ID</button>
+            </div>
+          </div>
+          <div class="room-link">
+            <label class="field-hint" for="inviteLink">Link de convite</label>
+            <div class="id-row">
+              <input id="inviteLink" type="url" readonly aria-label="Link de convite para esta sala">
+              <button class="button button-small" id="shareLink" type="button">Compartilhar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" role="log" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions text">
+          <p class="empty-state" id="emptyMessages">As mensagens da sala vão aparecer aqui.</p>
+        </div>
+        <form class="composer" id="messageForm">
+          <label class="sr-only" for="messageInput">Escreva uma mensagem</label>
+          <textarea id="messageInput" name="message" rows="1" maxlength="1000" placeholder="Escreva uma mensagem..." required></textarea>
+          <button class="button button-primary send-button" id="sendMessage" type="submit" aria-label="Enviar mensagem" disabled>Enviar</button>
+        </form>
+        <p class="field-hint message-limit">Mensagens limitadas a 1000 caracteres. As últimas 100 ficam visíveis.</p>
+      </section>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      <footer>
+        <span>Converse com respeito 💜</span>
+        <span>Salas por convite · Sem cadastro</span>
+      </footer>
+    </main>
+  </body>
+</html>
