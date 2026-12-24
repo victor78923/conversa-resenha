@@ -3,103 +3,150 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101522">
-    <meta name="description" content="Converse em tempo real em salas privadas por convite.">
-    <title>Conversa Resenha</title>
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="Compartilhe momentos, acompanhe pessoas e converse na Resenha.">
+    <title>Resenha — momentos e pessoas</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <main class="shell">
-      <header class="topbar">
-        <a class="brand" href="./" aria-label="Conversa Resenha, início">
-          <span class="brand-mark" aria-hidden="true">CR</span>
-          <span>conversa<span class="brand-accent">resenha</span></span>
-        </a>
-        <div class="connection" id="connection" data-state="connecting" role="status" aria-live="polite">
-          <span class="connection-dot" aria-hidden="true"></span>
-          <span id="connectionText">Iniciando...</span>
-        </div>
-      </header>
+    <div class="notice notice-error" id="configNotice" role="alert" hidden>
+      <strong>Quase lá: falta conectar o Firebase.</strong>
+      <span>Esta rede social usa um serviço Firebase gratuito gerenciado. Configure <code>firebase-config.js</code>, ative o login anônimo e publique as regras do README para habilitar contas, publicações e interações entre aparelhos.</span>
+    </div>
 
-      <section class="intro" aria-labelledby="pageTitle">
-        <p class="eyebrow">UM CANTINHO PRA CONVERSAR</p>
-        <h1 id="pageTitle">Sua conversa,<br><span>do seu jeito.</span></h1>
-        <p class="intro-copy">Crie uma sala ou entre com um convite. Sem cadastro: escolha um nome e comece a resenha.</p>
-      </section>
-
-      <div class="notice notice-error" id="configNotice" role="alert" hidden>
-        <strong>Falta configurar o Firebase.</strong>
-        <span>Preencha os campos identificados em <code>firebase-config.js</code> com a configuração Web do seu projeto. Veja o README para os passos.</span>
-      </div>
-
-      <section class="identity card" aria-labelledby="identityTitle">
-        <label for="displayName" id="identityTitle">Como quer aparecer na conversa?</label>
-        <input id="displayName" name="displayName" type="text" maxlength="32" autocomplete="nickname" placeholder="Seu nome" required>
-        <p class="field-hint">Até 32 caracteres. Seu nome fica salvo somente neste navegador.</p>
-      </section>
-
-      <section class="room-actions" id="roomActions" aria-label="Criar ou entrar em uma sala">
-        <article class="card action-card">
-          <div class="card-icon" aria-hidden="true">✦</div>
-          <h2>Comece uma conversa</h2>
-          <p>Crie uma sala e compartilhe o convite com quem quiser.</p>
-          <button class="button button-primary" id="createRoom" type="button" disabled>Criar sala</button>
-        </article>
-        <article class="card action-card">
-          <div class="card-icon card-icon-blue" aria-hidden="true">↗</div>
-          <h2>Já tem um convite?</h2>
-          <p>Digite o ID da sala para entrar na conversa.</p>
-          <form id="joinForm">
-            <label class="sr-only" for="roomIdInput">ID da sala</label>
-            <input id="roomIdInput" name="roomId" type="text" maxlength="128" autocomplete="off" placeholder="Cole o ID da sala" required>
-            <button class="button button-secondary" id="joinRoom" type="submit" disabled>Entrar na sala</button>
-          </form>
-        </article>
-      </section>
-
-      <section class="room card" id="roomPanel" aria-labelledby="roomTitle" hidden>
-        <div class="room-heading">
-          <div>
-            <p class="eyebrow">VOCÊ ESTÁ NA SALA</p>
-            <h2 id="roomTitle">Conversa</h2>
-          </div>
-          <button class="button button-quiet" id="leaveRoom" type="button">Sair da sala</button>
-        </div>
-        <div class="invite-box">
-          <div class="room-id">
-            <span class="field-hint">ID da sala</span>
-            <div class="id-row">
-              <code id="roomIdLabel"></code>
-              <button class="button button-small" id="copyId" type="button">Copiar ID</button>
-            </div>
-          </div>
-          <div class="room-link">
-            <label class="field-hint" for="inviteLink">Link de convite</label>
-            <div class="id-row">
-              <input id="inviteLink" type="url" readonly aria-label="Link de convite para esta sala">
-              <button class="button button-small" id="shareLink" type="button">Compartilhar</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="messages" id="messages" role="log" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions text">
-          <p class="empty-state" id="emptyMessages">As mensagens da sala vão aparecer aqui.</p>
-        </div>
-        <form class="composer" id="messageForm">
-          <label class="sr-only" for="messageInput">Escreva uma mensagem</label>
-          <textarea id="messageInput" name="message" rows="1" maxlength="1000" placeholder="Escreva uma mensagem..." required></textarea>
-          <button class="button button-primary send-button" id="sendMessage" type="submit" aria-label="Enviar mensagem" disabled>Enviar</button>
+    <section class="setup-screen" id="setupScreen" hidden>
+      <div class="setup-card">
+        <a class="brand brand-large" href="./"><span class="brand-mark">R</span><span>resenha</span></a>
+        <p class="eyebrow">SEU ESPAÇO SOCIAL</p>
+        <h1>Chega mais.<br><span>Compartilha a vida.</span></h1>
+        <p class="setup-copy">Crie seu perfil público para publicar fotos, acompanhar pessoas e ver o que está acontecendo.</p>
+        <form id="setupForm" class="form-stack">
+          <label for="setupName">Como quer ser chamado?</label>
+          <input id="setupName" maxlength="32" autocomplete="nickname" placeholder="Seu nome" required>
+          <label for="setupUsername">Escolha seu @usuário</label>
+          <div class="username-input"><span>@</span><input id="setupUsername" maxlength="24" autocomplete="username" placeholder="seu_usuario" required></div>
+          <p class="field-hint">3 a 24 caracteres: letras, números, ponto ou sublinhado.</p>
+          <button class="button button-primary" type="submit">Criar meu perfil</button>
         </form>
-        <p class="field-hint message-limit">Mensagens limitadas a 1000 caracteres. As últimas 100 ficam visíveis.</p>
-      </section>
+        <p class="privacy-note">Acesso anônimo neste navegador. Não há recuperação da conta em outro aparelho. Publicações e perfil são visíveis para usuários do app.</p>
+      </div>
+    </section>
 
-      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-      <footer>
-        <span>Converse com respeito 💜</span>
-        <span>Salas por convite · Sem cadastro</span>
-      </footer>
-    </main>
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="#" data-nav="feed" aria-label="Resenha, início">
+          <span class="brand-mark">R</span><span class="brand-word">resenha</span>
+        </a>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <button class="nav-item active" type="button" data-nav="feed"><span>⌂</span>Início</button>
+          <button class="nav-item" type="button" data-nav="explore"><span>⌕</span>Explorar</button>
+          <button class="nav-item" type="button" data-nav="notifications"><span>♡</span>Notificações<i id="notificationDot" hidden></i></button>
+          <button class="nav-item" type="button" data-action="create"><span>＋</span>Criar publicação</button>
+          <button class="nav-item" type="button" data-nav="profile"><span>◉</span>Perfil</button>
+        </nav>
+        <div class="sidebar-account">
+          <div class="avatar avatar-small" id="sidebarAvatar">R</div>
+          <div class="account-copy"><strong id="sidebarName">Seu perfil</strong><span id="sidebarUsername">@usuario</span></div>
+        </div>
+        <p class="sidebar-foot">Resenha · feito para compartilhar momentos</p>
+      </aside>
+
+      <main class="main-column">
+        <header class="mobile-header">
+          <a class="brand" href="#" data-nav="feed"><span class="brand-mark">R</span><span class="brand-word">resenha</span></a>
+          <button class="icon-button" type="button" data-action="create" aria-label="Criar publicação">＋</button>
+        </header>
+
+        <section class="stories-panel" aria-label="Stories">
+          <div class="stories-row" id="storiesRow"></div>
+          <input id="storyImageInput" type="file" accept="image/*" hidden>
+        </section>
+
+        <section class="view" id="view-feed">
+          <div class="feed-heading">
+            <div><p class="eyebrow">SEU CANTINHO</p><h1>Feed</h1></div>
+            <div class="feed-switch" role="group" aria-label="Escolher feed">
+              <button class="selected" type="button" data-feed="all">Para você</button>
+              <button type="button" data-feed="following">Seguindo</button>
+            </div>
+          </div>
+          <div class="post-list" id="feedPosts"></div>
+        </section>
+
+        <section class="view" id="view-explore" hidden>
+          <div class="page-heading"><p class="eyebrow">ENCONTRE SUA GALERA</p><h1>Explorar</h1></div>
+          <label class="search-box"><span>⌕</span><input id="userSearch" type="search" placeholder="Buscar pessoas por nome ou @usuário" autocomplete="off"></label>
+          <div class="user-grid" id="exploreUsers"></div>
+        </section>
+
+        <section class="view" id="view-notifications" hidden>
+          <div class="page-heading"><p class="eyebrow">O QUE ESTÁ ROLANDO</p><h1>Notificações</h1></div>
+          <div class="notification-list" id="notificationList"></div>
+        </section>
+
+        <section class="view" id="view-profile" hidden>
+          <div id="profileView"></div>
+        </section>
+
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </main>
+
+      <aside class="right-column">
+        <div class="connection" id="connection" data-state="connecting" role="status">
+          <span class="connection-dot"></span><span id="connectionText">Conectando...</span>
+        </div>
+        <section class="suggestions">
+          <div class="section-heading"><h2>Descubra pessoas</h2><button type="button" data-nav="explore">Ver todas</button></div>
+          <div id="suggestedUsers"></div>
+        </section>
+        <div class="service-info">
+          <strong>Conta deste aparelho</strong>
+          <p>Seu perfil anônimo fica neste navegador. Entre por outro aparelho? Será uma identidade diferente.</p>
+          <span>Fotos redimensionadas para economizar dados.</span>
+        </div>
+        <footer class="footer-links">Resenha · Comunidade · Privacidade · Ajuda</footer>
+      </aside>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Navegação móvel" hidden>
+      <button class="active" type="button" data-nav="feed" aria-label="Início">⌂</button>
+      <button type="button" data-nav="explore" aria-label="Explorar">⌕</button>
+      <button type="button" data-action="create" aria-label="Criar">＋</button>
+      <button type="button" data-nav="notifications" aria-label="Notificações">♡<i id="mobileNotificationDot" hidden></i></button>
+      <button type="button" data-nav="profile" aria-label="Perfil">◉</button>
+    </nav>
+
+    <dialog class="modal" id="createDialog">
+      <form class="modal-card" id="postForm">
+        <div class="modal-heading"><div><p class="eyebrow">MOMENTO NOVO</p><h2>Criar publicação</h2></div><button class="icon-button" type="button" data-action="close-create" aria-label="Fechar">×</button></div>
+        <label class="upload-area" for="postImage">
+          <span id="postPreviewIcon">▧</span><strong id="postPreviewText">Escolha uma foto</strong><small>JPG, PNG ou WEBP · até 15 MB antes da compressão</small>
+          <img id="postPreview" alt="Prévia da publicação" hidden>
+          <input id="postImage" type="file" accept="image/*" required>
+        </label>
+        <label for="postCaption">Escreva uma legenda</label>
+        <textarea id="postCaption" maxlength="1000" rows="3" placeholder="O que você quer compartilhar?" required></textarea>
+        <button class="button button-primary" type="submit">Publicar</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="editProfileDialog">
+      <form class="modal-card" id="editProfileForm">
+        <div class="modal-heading"><div><p class="eyebrow">SEU PERFIL</p><h2>Editar perfil</h2></div><button class="icon-button" type="button" data-action="close-edit" aria-label="Fechar">×</button></div>
+        <label for="editName">Nome</label><input id="editName" maxlength="32" required>
+        <label for="editBio">Bio</label><textarea id="editBio" maxlength="160" rows="3" placeholder="Conte um pouco sobre você"></textarea>
+        <label class="button button-secondary file-button" for="editPhoto">Escolher foto de perfil<input id="editPhoto" type="file" accept="image/*"></label>
+        <button class="button button-primary" type="submit">Salvar alterações</button>
+      </form>
+    </dialog>
+
+    <dialog class="modal story-dialog" id="storyDialog">
+      <button class="story-close icon-button" type="button" data-action="close-story" aria-label="Fechar story">×</button>
+      <div id="storyContent"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
