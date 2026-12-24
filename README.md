@@ -77,7 +77,9 @@ Não é necessário build, instalar pacotes ou configurar um servidor. O SDK Web
 
 ### Versão em um único arquivo
 
-O arquivo `chat-pro.html` reúne HTML, CSS e JavaScript em uma página independente. Para usá-lo, preencha o objeto `firebaseConfig` no início do script dentro desse arquivo com a configuração Web do seu projeto Firebase e publique-o no GitHub Pages. O Firebase continua necessário para autenticação e mensagens em tempo real; somente o código da interface está reunido no HTML. O `index.html` original permanece inalterado.
+O arquivo `chat-pro.html` reúne a interface, o estilo e a lógica do Chat Pro em uma página. Ele não exige configuração de Firebase nem servidor próprio: carrega PeerJS por CDN e usa o serviço público de sinalização do PeerJS para iniciar conexões diretas entre navegadores. As mensagens seguem pela conexão entre os aparelhos e o histórico de cada pessoa fica salvo no armazenamento local do navegador.
+
+Para conversar, publique o HTML em uma página HTTPS, abra-o nos dois aparelhos enquanto ambos estiverem online e compartilhe o convite pelo botão **Meu convite**. Não há entrega enquanto um aparelho estiver offline; a conexão também pode não funcionar em algumas redes. O PeerJS público e o CDN são serviços externos necessários para esse modo entre aparelhos. O `index.html` original permanece inalterado.
 
 ## 5. Autorizar o domínio publicado no Firebase
 
