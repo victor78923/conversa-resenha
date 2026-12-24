@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Converse em tempo real em salas privadas por convite.">
+    <title>Conversa Resenha — salas privadas</title>
+    <link rel="icon" href="data:,">
+    <style>
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f5f6fb;
+  background: #101522;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --surface: #191f2e;
+  --surface-soft: #1d2535;
+  --border: #2a3346;
+  --muted: #9aa5ba;
+  --purple: #a78bfa;
+  --purple-dark: #8662ec;
+  --blue: #70b8ff;
+  --green: #67d7a2;
+  --red: #ff8b9b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(101 77 176 / 14%), transparent 42rem),
+    #101522;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #c8b7ff;
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding: 28px 0 24px;
+}
+
+.topbar,
+.brand,
+.connection,
+.id-row,
+.room-heading {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.room-heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  gap: 10px;
+  color: inherit;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark,
+.card-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(167 139 250 / 28%);
+  border-radius: 12px;
+  color: #d3c4ff;
+  background: rgb(167 139 250 / 13%);
+}
+
+.brand-accent {
+  color: var(--purple);
+}
+
+.connection {
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7d8798;
+}
+
+.connection[data-state="online"] .connection-dot {
+  background: var(--green);
+  box-shadow: 0 0 12px rgb(103 215 162 / 48%);
+}
+
+.connection[data-state="offline"] .connection-dot,
+.connection[data-state="error"] .connection-dot {
+  background: var(--red);
+}
+
+.intro {
+  max-width: 590px;
+  margin: 72px auto 34px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+.room-heading h2 {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+h1 {
+  margin-bottom: 14px;
+  font-size: clamp(40px, 8vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+h1 span {
+  color: var(--purple);
+}
+
+.intro-copy {
+  max-width: 490px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgb(25 31 46 / 92%);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 12%);
+}
+
+.identity {
+  max-width: 480px;
+  margin: 0 auto 18px;
+  padding: 18px 20px;
+}
+
+.identity label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #354057;
+  border-radius: 10px;
+  color: #f5f6fb;
+  background: #121927;
+}
+
+input {
+  min-height: 44px;
+  padding: 0 13px;
+}
+
+textarea {
+  min-height: 48px;
+  max-height: 140px;
+  padding: 13px 14px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #78849a;
+}
+
+.field-hint {
+  display: block;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.room-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.action-card {
+  padding: 22px;
+}
+
+.card-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.card-icon-blue {
+  border-color: rgb(112 184 255 / 28%);
+  color: #a9d8ff;
+  background: rgb(112 184 255 / 12%);
+}
+
+.action-card h2 {
+  margin-bottom: 7px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 18px;
+}
+
+.action-card p {
+  min-height: 42px;
+  margin-bottom: 17px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.action-card form {
+  display: grid;
+  gap: 10px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0 16px;
+  color: #131522;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.button-primary {
+  background: linear-gradient(110deg, #b39aff, #9274f3);
+}
+
+.button-primary:not(:disabled):hover {
+  background: #c1adff;
+}
+
+.button-secondary {
+  border-color: #3a4b64;
+  color: #d6eaff;
+  background: #203147;
+}
+
+.button-secondary:not(:disabled):hover {
+  background: #2b405b;
+}
+
+.button-quiet {
+  min-height: 38px;
+  border-color: #3a3547;
+  color: #e7dafa;
+  background: #282332;
+  font-size: 12px;
+}
+
+.button-small {
+  min-height: 38px;
+  flex: 0 0 auto;
+  border-color: #39445b;
+  color: #e3dcff;
+  background: #252b3b;
+  font-size: 12px;
+}
+
+.room {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.room-heading {
+  margin-bottom: 18px;
+}
+
+.room-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.room-heading h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.invite-box {
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #151b29;
+}
+
+.invite-box .field-hint {
+  margin-top: 0;
+  margin-bottom: 7px;
+}
+
+.id-row {
+  gap: 9px;
+}
+
+.id-row code,
+.id-row input {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id-row code {
+  min-width: 0;
+  color: #d5c9ff;
+  font-size: 13px;
+}
+
+.id-row input {
+  min-height: 38px;
+  padding: 0 9px;
+  color: #c7d2e5;
+  font-size: 12px;
+}
+
+.messages {
+  display: flex;
+  min-height: 260px;
+  max-height: 48vh;
+  flex-direction: column;
+  gap: 13px;
+  overflow-y: auto;
+  margin: 17px 0 12px;
+  padding: 14px 3px;
+  scroll-behavior: smooth;
+}
+
+.empty-state {
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.message {
+  max-width: 85%;
+  align-self: flex-start;
+  border: 1px solid #30394c;
+  border-radius: 4px 14px 14px;
+  padding: 11px 13px;
+  background: #20283a;
+}
+
+.message.own-message {
+  align-self: flex-end;
+  border-color: #4a3c70;
+  border-radius: 14px 4px 14px 14px;
+  background: #2a2440;
+}
+
+.message-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+
+.message-name {
+  color: #d5c9ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.own-message .message-name {
+  color: #c4b2ff;
+}
+
+.message-time {
+  color: #8d99af;
+  font-size: 10px;
+}
+
+.message-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #eff1f7;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.send-button {
+  min-width: 82px;
+}
+
+.message-limit {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.notice {
+  display: grid;
+  gap: 5px;
+  max-width: 760px;
+  margin: 0 auto 18px;
+  border: 1px solid #765144;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #ffdfc5;
+  background: #30221f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.notice code {
+  color: #fff0dc;
+}
+
+.feedback {
+  min-height: 21px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.feedback[data-kind="error"] {
+  color: #ff9dad;
+}
+
+.feedback[data-kind="success"] {
+  color: #8be4b8;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 35px;
+  color: #7f8a9e;
+  font-size: 11px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 620px) {
+  .shell {
+    width: min(100% - 28px, 440px);
+    padding-top: 18px;
+  }
+
+  .intro {
+    margin: 54px auto 28px;
+  }
+
+  .intro-copy {
+    font-size: 14px;
+  }
+
+  .room-actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .action-card {
+    padding: 18px;
+  }
+
+  .action-card p {
+    min-height: 0;
+  }
+
+  .room {
+    padding: 16px;
+  }
+
+  .room-heading {
+    align-items: flex-start;
+  }
+
+  .room-heading h2 {
+    font-size: 21px;
+  }
+
+  .button-quiet {
+    padding: 0 10px;
+  }
+
+  .invite-box {
+    padding: 11px;
+  }
+
+  .id-row {
+    gap: 6px;
+  }
+
+  .button-small {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .messages {
+    min-height: 220px;
+    max-height: 45vh;
+  }
+
+  .message {
+    max-width: 94%;
+  }
+
+  .composer {
+    align-items: stretch;
+  }
+
+  .send-button {
+    min-width: 70px;
+    padding: 0 11px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+:root {
+  --purple: #a78bfa;
+  --purple-dark: #8662ec;
+  --blue: #70b8ff;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(101 77 176 / 18%), transparent 42rem),
+    radial-gradient(ellipse at 100% 45%, rgb(58 93 151 / 9%), transparent 34rem),
+    #101522;
+}
+.card {
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.action-card:hover {
+  transform: translateY(-2px);
+  border-color: #514770;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 22%);
+}
+.brand-mark {
+  border-color: rgb(167 139 250 / 42%);
+  background: linear-gradient(145deg, rgb(167 139 250 / 22%), rgb(112 184 255 / 10%));
+}
+.message {
+  box-shadow: 0 5px 16px rgb(0 0 0 / 12%);
+}
+.message.own-message {
+  background: linear-gradient(140deg, #332c4d, #29243f);
+}
+input:focus, textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgb(167 139 250 / 14%);
+}
+
+</style>
+    <script type="module">
+// Cole aqui a configuracao Web do seu projeto Firebase.
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+let authSdk;
+let databaseSdk;
+
+const elements = {
+  configNotice: document.querySelector("#configNotice"),
+  connection: document.querySelector("#connection"),
+  connectionText: document.querySelector("#connectionText"),
+  displayName: document.querySelector("#displayName"),
+  createRoom: document.querySelector("#createRoom"),
+  joinRoom: document.querySelector("#joinRoom"),
+  joinForm: document.querySelector("#joinForm"),
+  roomIdInput: document.querySelector("#roomIdInput"),
+  roomActions: document.querySelector("#roomActions"),
+  roomPanel: document.querySelector("#roomPanel"),
+  roomTitle: document.querySelector("#roomTitle"),
+  roomIdLabel: document.querySelector("#roomIdLabel"),
+  inviteLink: document.querySelector("#inviteLink"),
+  copyId: document.querySelector("#copyId"),
+  shareLink: document.querySelector("#shareLink"),
+  leaveRoom: document.querySelector("#leaveRoom"),
+  messages: document.querySelector("#messages"),
+  emptyMessages: document.querySelector("#emptyMessages"),
+  messageForm: document.querySelector("#messageForm"),
+  messageInput: document.querySelector("#messageInput"),
+  sendMessage: document.querySelector("#sendMessage"),
+  feedback: document.querySelector("#feedback")
+};
+
+const state = {
+  app: null,
+  auth: null,
+  database: null,
+  uid: null,
+  roomId: null,
+  messageListener: null,
+  memberListener: null,
+  connectionListener: null,
+  signingIn: false,
+  leaving: false,
+  messages: new Map()
+};
+
+try {
+  const storedName = localStorage.getItem("conversa-resenha-name");
+  if (storedName) elements.displayName.value = storedName;
+} catch {
+  showFeedback("O navegador não permite salvar seu nome. Você ainda pode usar o chat nesta sessão.", "error");
+}
+
+const inviteRoomId = new URLSearchParams(location.search).get("room");
+if (inviteRoomId && isValidRoomId(inviteRoomId)) {
+  elements.roomIdInput.value = inviteRoomId;
+  if (!elements.displayName.value.trim()) {
+    showFeedback("Convite reconhecido. Escolha um nome para entrar na sala.", "success");
+    elements.displayName.focus();
+  }
+}
+
+function isValidRoomId(roomId) {
+  return typeof roomId === "string" && roomId.length > 0 && roomId.length <= 128 && /^[A-Za-z0-9_-]+$/.test(roomId);
+}
+
+function hasFirebaseConfig() {
+  return ["apiKey", "authDomain", "databaseURL", "projectId", "appId"]
+    .every((key) => typeof firebaseConfig[key] === "string" && firebaseConfig[key].trim().length > 0);
+}
+
+function showFeedback(message, kind = "") {
+  elements.feedback.textContent = message;
+  elements.feedback.dataset.kind = kind;
+}
+
+function setConnection(stateName, label) {
+  elements.connection.dataset.state = stateName;
+  elements.connectionText.textContent = label;
+}
+
+function setBusy(isBusy) {
+  const canAct = Boolean(state.uid) && !isBusy && !state.roomId;
+  elements.createRoom.disabled = !canAct;
+  elements.joinRoom.disabled = !canAct;
+  elements.sendMessage.disabled = !state.roomId || isBusy || !elements.messageInput.value.trim();
+}
+
+function roomRef(roomId, ...segments) {
+  return databaseSdk.ref(state.database, ["rooms", roomId, ...segments].join("/"));
+}
+
+function displayName() {
+  return elements.displayName.value.trim().slice(0, 32);
+}
+
+function saveName() {
+  const name = displayName();
+  if (name) {
+    try {
+      localStorage.setItem("conversa-resenha-name", name);
+    } catch {
+      showFeedback("Não foi possível salvar seu nome neste navegador.", "error");
+    }
+  }
+  return name;
+}
+
+function createRoomId() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-${((parseInt(hex[16], 16) & 3) | 8).toString(16)}${hex.slice(17, 20)}-${hex.slice(20)}`;
+}
+
+function makeInviteUrl(roomId) {
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("room", roomId);
+  return url.href;
+}
+
+function friendlyError(error) {
+  const code = error?.code || "";
+  if (code.includes("permission-denied")) return "Ação não autorizada. Confira as regras do Realtime Database e se você entrou na sala correta.";
+  if (code.includes("network-request-failed") || code.includes("unavailable")) return "Sem conexão com o Firebase. Verifique a internet e tente novamente.";
+  if (code.includes("operation-not-allowed")) return "O login anônimo não está habilitado no Firebase Authentication.";
+  if (code.includes("invalid-api-key") || code.includes("auth/invalid-api-key")) return "A configuração Web do Firebase parece inválida.";
+  return error?.message || "Não foi possível concluir a ação. Tente novamente.";
+}
+
+function showRoom(roomId) {
+  state.roomId = roomId;
+  state.messages.clear();
+  elements.roomIdLabel.textContent = roomId;
+  elements.inviteLink.value = makeInviteUrl(roomId);
+  elements.roomTitle.textContent = `Sala ${roomId.slice(0, 8)}`;
+  elements.roomActions.hidden = true;
+  elements.roomPanel.hidden = false;
+  elements.displayName.disabled = true;
+  elements.messages.replaceChildren(elements.emptyMessages);
+  setBusy(false);
+  elements.messageInput.focus();
+  listenToRoom(roomId);
+}
+
+function clearRoom() {
+  state.roomId = null;
+  state.messages.clear();
+  elements.roomPanel.hidden = true;
+  elements.roomActions.hidden = false;
+  elements.displayName.disabled = false;
+  elements.messages.replaceChildren(elements.emptyMessages);
+  elements.messageForm.reset();
+  setBusy(false);
+}
+
+function listenToRoom(roomId) {
+  const memberRef = roomRef(roomId, "members", state.uid);
+  state.messageListener = databaseSdk.onValue(
+    databaseSdk.query(roomRef(roomId, "messages"), databaseSdk.orderByChild("createdAt"), databaseSdk.limitToLast(100)),
+    (snapshot) => {
+      state.messages.clear();
+      snapshot.forEach((child) => state.messages.set(child.key, { id: child.key, ...child.val() }));
+      renderMessages();
+    },
+    (error) => showFeedback(`Não foi possível carregar mensagens. ${friendlyError(error)}`, "error")
+  );
+  state.memberListener = databaseSdk.onValue(memberRef, (snapshot) => {
+    if (!snapshot.exists() && state.roomId === roomId && !state.leaving) {
+      stopRoomListeners();
+      clearRoom();
+      showFeedback("Seu acesso à sala foi removido.", "error");
+    }
+  }, (error) => showFeedback(`Não foi possível verificar sua participação. ${friendlyError(error)}`, "error"));
+}
+
+function stopRoomListeners() {
+  if (state.messageListener) state.messageListener();
+  if (state.memberListener) state.memberListener();
+  state.messageListener = null;
+  state.memberListener = null;
+}
+
+function renderMessages() {
+  const messages = Array.from(state.messages.values())
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || a.id.localeCompare(b.id));
+  const content = document.createDocumentFragment();
+  if (!messages.length) {
+    content.append(elements.emptyMessages);
+  } else {
+    for (const message of messages) {
+      const article = document.createElement("article");
+      article.className = `message${message.senderUid === state.uid ? " own-message" : ""}`;
+
+      const meta = document.createElement("div");
+      meta.className = "message-meta";
+      const name = document.createElement("span");
+      name.className = "message-name";
+      name.textContent = message.name || "Participante";
+      const time = document.createElement("time");
+      time.className = "message-time";
+      if (Number.isFinite(message.createdAt)) {
+        const date = new Date(message.createdAt);
+        if (!Number.isNaN(date.getTime())) {
+          time.dateTime = date.toISOString();
+          time.textContent = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(date);
+        }
+      } else {
+        time.textContent = "enviando...";
+      }
+      meta.append(name, time);
+
+      const text = document.createElement("p");
+      text.className = "message-text";
+      text.textContent = message.text || "";
+      article.append(meta, text);
+      content.append(article);
+    }
+  }
+  elements.messages.replaceChildren(content);
+  elements.messages.scrollTop = elements.messages.scrollHeight;
+}
+
+async function enterRoom(roomId) {
+  const name = saveName();
+  if (!name) {
+    elements.displayName.focus();
+    showFeedback("Escolha um nome antes de entrar na sala.", "error");
+    return;
+  }
+  if (!isValidRoomId(roomId)) {
+    showFeedback("Esse ID de sala não é válido.", "error");
+    return;
+  }
+
+  setBusy(true);
+  showFeedback("Entrando na sala...");
+  try {
+    const memberRef = roomRef(roomId, "members", state.uid);
+    const existingMember = await databaseSdk.get(memberRef);
+    if (existingMember.exists()) {
+      await databaseSdk.update(memberRef, { name });
+    } else {
+      await databaseSdk.set(memberRef, { name, joinedAt: databaseSdk.serverTimestamp() });
+    }
+    showRoom(roomId);
+    showFeedback("Você entrou na sala.", "success");
+  } catch (error) {
+    setBusy(false);
+    showFeedback(`Não foi possível entrar. Confira o ID e as regras do banco. ${friendlyError(error)}`, "error");
+  }
+}
+
+async function createRoom() {
+  const name = saveName();
+  if (!name) {
+    elements.displayName.focus();
+    showFeedback("Escolha um nome antes de criar a sala.", "error");
+    return;
+  }
+
+  let roomId = "";
+  setBusy(true);
+  showFeedback("Criando sua sala...");
+  try {
+    roomId = createRoomId();
+    await databaseSdk.set(roomRef(roomId, "info"), {
+      ownerUid: state.uid,
+      createdAt: databaseSdk.serverTimestamp()
+    });
+    await databaseSdk.set(roomRef(roomId, "members", state.uid), {
+      name,
+      joinedAt: databaseSdk.serverTimestamp()
+    });
+    showRoom(roomId);
+    showFeedback("Sala criada. Compartilhe o link para convidar outras pessoas.", "success");
+  } catch (error) {
+    setBusy(false);
+    if (roomId) elements.roomIdInput.value = roomId;
+    const recoveryHint = roomId ? ` O ID gerado foi colocado no campo de entrada para você tentar novamente.` : "";
+    showFeedback(`Não foi possível criar ou acessar a sala.${recoveryHint} ${friendlyError(error)}`, "error");
+  }
+}
+
+async function copyText(text, successMessage) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temporary = document.createElement("textarea");
+      temporary.value = text;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.append(temporary);
+      temporary.select();
+      const copied = document.execCommand("copy");
+      temporary.remove();
+      if (!copied) throw new Error("Seu navegador não permitiu copiar. Selecione e copie o texto manualmente.");
+    }
+    showFeedback(successMessage, "success");
+  } catch (error) {
+    showFeedback(error.message || "Não foi possível copiar. Selecione e copie o texto manualmente.", "error");
+  }
+}
+
+elements.createRoom.addEventListener("click", createRoom);
+elements.joinForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void enterRoom(elements.roomIdInput.value.trim());
+});
+elements.displayName.addEventListener("input", () => {
+  const canAct = Boolean(state.uid) && !state.roomId && displayName().length > 0;
+  elements.createRoom.disabled = !canAct;
+  elements.joinRoom.disabled = !canAct;
+});
+elements.copyId.addEventListener("click", () => void copyText(state.roomId, "ID da sala copiado."));
+elements.shareLink.addEventListener("click", async () => {
+  const url = elements.inviteLink.value;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Convite para uma sala", text: "Entre na minha sala de conversa.", url });
+      showFeedback("Convite compartilhado.", "success");
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  await copyText(url, "Link copiado. Envie para quem quiser convidar.");
+});
+elements.messageForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = elements.messageInput.value.trim();
+  if (!text || !state.roomId || !state.uid) return;
+  const roomId = state.roomId;
+  elements.sendMessage.disabled = true;
+  try {
+    const messageRef = databaseSdk.push(roomRef(roomId, "messages"));
+    await databaseSdk.set(messageRef, {
+      senderUid: state.uid,
+      name: displayName(),
+      text: text.slice(0, 1000),
+      createdAt: databaseSdk.serverTimestamp()
+    });
+    elements.messageInput.value = "";
+    elements.messageInput.focus();
+  } catch (error) {
+    showFeedback(`Não foi possível enviar a mensagem. ${friendlyError(error)}`, "error");
+  } finally {
+    elements.sendMessage.disabled = !state.roomId || !elements.messageInput.value.trim();
+  }
+});
+elements.leaveRoom.addEventListener("click", async () => {
+  if (!state.roomId || !state.uid) return;
+  const roomId = state.roomId;
+  state.leaving = true;
+  stopRoomListeners();
+  try {
+    await databaseSdk.remove(roomRef(roomId, "members", state.uid));
+    clearRoom();
+    const url = new URL(location.href);
+    url.searchParams.delete("room");
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    showFeedback("Você saiu da sala.", "success");
+  } catch (error) {
+    listenToRoom(roomId);
+    showFeedback(`Não foi possível sair da sala. ${friendlyError(error)}`, "error");
+  } finally {
+    state.leaving = false;
+  }
+});
+
+elements.messageInput.addEventListener("input", () => {
+  elements.sendMessage.disabled = !state.roomId || !elements.messageInput.value.trim();
+});
+
+if (!hasFirebaseConfig()) {
+  elements.configNotice.hidden = false;
+  setConnection("error", "Configuração pendente");
+  setBusy(true);
+} else {
+  void startFirebase();
+}
+
+async function startFirebase() {
+  try {
+    setConnection("connecting", "Conectando...");
+    const [appSdk, loadedAuthSdk, loadedDatabaseSdk] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+    ]);
+    authSdk = loadedAuthSdk;
+    databaseSdk = loadedDatabaseSdk;
+    state.app = appSdk.initializeApp(firebaseConfig);
+    state.auth = authSdk.getAuth(state.app);
+    state.database = databaseSdk.getDatabase(state.app);
+    state.connectionListener = databaseSdk.onValue(databaseSdk.ref(state.database, ".info/connected"), (snapshot) => {
+      const online = snapshot.val() === true;
+      setConnection(online ? "online" : "offline", online ? "Conectado" : "Reconectando...");
+    }, () => setConnection("error", "Sem conexão"));
+
+    authSdk.onAuthStateChanged(state.auth, (user) => {
+      if (user) {
+        state.uid = user.uid;
+        const canAct = displayName().length > 0;
+        elements.createRoom.disabled = !canAct;
+        elements.joinRoom.disabled = !canAct;
+        if (inviteRoomId && isValidRoomId(inviteRoomId) && canAct && !state.roomId) {
+          void enterRoom(inviteRoomId);
+        }
+      } else if (!state.signingIn) {
+        state.signingIn = true;
+        authSdk.signInAnonymously(state.auth).catch((error) => {
+          setConnection("error", "Falha na autenticação");
+          showFeedback(`Não foi possível iniciar o login anônimo. ${friendlyError(error)}`, "error");
+        }).finally(() => {
+          state.signingIn = false;
+        });
+      }
+    });
+  } catch (error) {
+    setConnection("error", "Falha na configuração");
+    showFeedback(`Não foi possível iniciar o Firebase. ${friendlyError(error)}`, "error");
+  }
+}
+
+</script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Conversa Resenha, início">
+          <span class="brand-mark" aria-hidden="true">CR</span>
+          <span>conversa<span class="brand-accent">resenha</span></span>
+        </a>
+        <div class="connection" id="connection" data-state="connecting" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connectionText">Iniciando...</span>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">UM CANTINHO PRA CONVERSAR</p>
+        <h1 id="pageTitle">Sua conversa,<br><span>do seu jeito.</span></h1>
+        <p class="intro-copy">Crie uma sala ou entre com um convite. Sem cadastro: escolha um nome e comece a resenha.</p>
+      </section>
+
+      <div class="notice notice-error" id="configNotice" role="alert" hidden>
+        <strong>Falta configurar o Firebase.</strong>
+        <span>Preencha o objeto <code>firebaseConfig</code> dentro do script deste arquivo com a configuração Web do seu projeto Firebase.</span>
+      </div>
+
+      <section class="identity card" aria-labelledby="identityTitle">
+        <label for="displayName" id="identityTitle">Como quer aparecer na conversa?</label>
+        <input id="displayName" name="displayName" type="text" maxlength="32" autocomplete="nickname" placeholder="Seu nome" required>
+        <p class="field-hint">Até 32 caracteres. Seu nome fica salvo somente neste navegador.</p>
+      </section>
+
+      <section class="room-actions" id="roomActions" aria-label="Criar ou entrar em uma sala">
+        <article class="card action-card">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h2>Comece uma conversa</h2>
+          <p>Crie uma sala e compartilhe o convite com quem quiser.</p>
+          <button class="button button-primary" id="createRoom" type="button" disabled>Criar sala</button>
+        </article>
+        <article class="card action-card">
+          <div class="card-icon card-icon-blue" aria-hidden="true">↗</div>
+          <h2>Já tem um convite?</h2>
+          <p>Digite o ID da sala para entrar na conversa.</p>
+          <form id="joinForm">
+            <label class="sr-only" for="roomIdInput">ID da sala</label>
+            <input id="roomIdInput" name="roomId" type="text" maxlength="128" autocomplete="off" placeholder="Cole o ID da sala" required>
+            <button class="button button-secondary" id="joinRoom" type="submit" disabled>Entrar na sala</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="room card" id="roomPanel" aria-labelledby="roomTitle" hidden>
+        <div class="room-heading">
+          <div>
+            <p class="eyebrow">VOCÊ ESTÁ NA SALA</p>
+            <h2 id="roomTitle">Conversa</h2>
+          </div>
+          <button class="button button-quiet" id="leaveRoom" type="button">Sair da sala</button>
+        </div>
+        <div class="invite-box">
+          <div class="room-id">
+            <span class="field-hint">ID da sala</span>
+            <div class="id-row">
+              <code id="roomIdLabel"></code>
+              <button class="button button-small" id="copyId" type="button">Copiar ID</button>
+            </div>
+          </div>
+          <div class="room-link">
+            <label class="field-hint" for="inviteLink">Link de convite</label>
+            <div class="id-row">
+              <input id="inviteLink" type="url" readonly aria-label="Link de convite para esta sala">
+              <button class="button button-small" id="shareLink" type="button">Compartilhar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" role="log" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions text">
+          <p class="empty-state" id="emptyMessages">As mensagens da sala vão aparecer aqui.</p>
+        </div>
+        <form class="composer" id="messageForm">
+          <label class="sr-only" for="messageInput">Escreva uma mensagem</label>
+          <textarea id="messageInput" name="message" rows="1" maxlength="1000" placeholder="Escreva uma mensagem..." required></textarea>
+          <button class="button button-primary send-button" id="sendMessage" type="submit" aria-label="Enviar mensagem" disabled>Enviar</button>
+        </form>
+        <p class="field-hint message-limit">Mensagens limitadas a 1000 caracteres. As últimas 100 ficam visíveis.</p>
+      </section>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      <footer>
+        <span>Converse com respeito 💜</span>
+        <span>Salas por convite · Sem cadastro</span>
+      </footer>
+    </main>
+  </body>
+</html>

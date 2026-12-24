@@ -75,6 +75,10 @@ Use os valores exatos do seu console; o formato de `databaseURL` depende da regi
 
 Não é necessário build, instalar pacotes ou configurar um servidor. O SDK Web do Firebase é carregado pelo CDN oficial do Firebase.
 
+### Versão em um único arquivo
+
+O arquivo `chat-pro.html` reúne HTML, CSS e JavaScript em uma página independente. Para usá-lo, preencha o objeto `firebaseConfig` no início do script dentro desse arquivo com a configuração Web do seu projeto Firebase e publique-o no GitHub Pages. O Firebase continua necessário para autenticação e mensagens em tempo real; somente o código da interface está reunido no HTML. O `index.html` original permanece inalterado.
+
 ## 5. Autorizar o domínio publicado no Firebase
 
 No Firebase Console, abra **Authentication → Settings → Authorized domains** e adicione o domínio de hospedagem que o GitHub Pages informou (por exemplo, `seu-usuario.github.io`, sem `https://` nem caminho). Se usar um domínio personalizado, adicione-o também. Salve a alteração.
